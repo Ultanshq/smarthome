@@ -1,0 +1,225 @@
+/* ==========================================================================
+   1. RESET & BASE STYLES (Tema Dark Mode Modern)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121824; /* Biru tua gelap */
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. HEADER STYLES
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 24px;
+    color: #38bdf8; /* Warna biru muda aksen neon */
+}
+
+.system-status span {
+    margin-left: 20px;
+    background: #0f172a;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.status-safe { color: #4ade80; }
+.status-danger { color: #f87171; animation: pulse 1s infinite; }
+
+/* ==========================================================================
+   3. LAYOUT UTAMA (MAIN CONTAINER)
+   ========================================================================== */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Panel kiri lebih kecil dari denah kanan */
+    gap: 20px;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+/* Responsif untuk HP / Layar Kecil */
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   4. PANEL KONTROL (KIRI)
+   ========================================================================== */
+.control-panel {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel h2, .house-display h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 8px;
+    color: #94a3b8;
+}
+
+.control-card {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.control-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #38bdf8;
+}
+
+.control-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.control-group:last-child { margin-bottom: 0; }
+
+.control-group label { font-size: 14px; }
+
+/* Styles untuk Tombol-Tombol */
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle { background: #334155; color: white; }
+.btn-toggle.active { background: #eab308; color: #000; } /* Kuning saat nyala */
+
+.btn-lock { background: #22c55e; color: white; }
+.btn-lock.unlocked { background: #ef4444; color: white; }
+
+.btn-trigger { background: #3b82f6; color: white; }
+
+input[type="range"] {
+    width: 60%;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   5. DENAH RUMAH VIRTUAL (KANAN)
+   ========================================================================== */
+.house-display {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.house-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Membagi denah jadi 2x2 grid */
+    gap: 15px;
+    height: calc(100% - 40px);
+    min-height: 350px;
+}
+
+.room-box {
+    background: #0f172a; /* Warna gelap default (mati) */
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.5s ease; /* Biar efek transisi warnanya mulus */
+}
+
+.room-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #94a3b8;
+}
+
+.room-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+}
+
+/* Class Modifier yang akan ditembak oleh JavaScript nanti */
+.room-box.light-on {
+    background: #2e2a14; /* Background agak kekuningan */
+    border-color: #eab308; /* Border kuning menyala */
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.2);
+}
+.room-box.light-on .room-title { color: #eab308; }
+
+.ind-off { color: #64748b; }
+.ind-on { color: #eab308; font-weight: bold; }
+.ind-safe { color: #4ade80; }
+.ind-danger { color: #f87171; font-weight: bold; }
+
+/* ==========================================================================
+   6. LOG AKTIVITAS (BAWAH)
+   ========================================================================== */
+footer {
+    background: #1e293b;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+footer h3 {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.log-container {
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 8px;
+    height: 100px;
+    overflow-y: auto; /* Biar kalau log-nya panjang bisa di-scroll */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+}
+
+.log-item {
+    margin-bottom: 5px;
+    color: #cbd5e1;
+}
+
+/* Animasi Berkedip untuk Alarm */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

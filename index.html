@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Smart Home Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Virtual Smart Home Dashboard</h1>
+        <div class="system-status">
+            <span>Waktu: <strong id="sim-time">18:00</strong></span>
+            <span>Sistem Keamanan: <strong id="alarm-status" class="status-safe">AMAN</strong></span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="control-panel">
+            <h2>Pusat Kendali</h2>
+            
+            <div class="control-card">
+                <h3>Ruang Tamu</h3>
+                <div class="control-group">
+                    <label>Lampu:</label>
+                    <button id="btn-light-living" class="btn-toggle">NYALAKAN</button>
+                </div>
+                <div class="control-group">
+                    <label>Suhu AC: <span id="val-ac-living">24</span>°C</label>
+                    <input type="range" id="slider-ac-living" min="16" max="30" value="24">
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>Kamar Tidur</h3>
+                <div class="control-group">
+                    <label>Lampu:</label>
+                    <button id="btn-light-bedroom" class="btn-toggle">NYALAKAN</button>
+                </div>
+                <div class="control-group">
+                    <label>Pintu Kamar:</label>
+                    <button id="btn-lock-bedroom" class="btn-lock">KUNCI</button>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>Teras & Pengaturan</h3>
+                <div class="control-group">
+                    <label>Lampu Teras:</label>
+                    <button id="btn-light-terrace" class="btn-toggle">NYALAKAN</button>
+                </div>
+                <div class="control-group">
+                    <label>Simulasi Sensor Gerak:</label>
+                    <button id="btn-trigger-motion" class="btn-trigger">Ada Pergerakan</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="house-display">
+            <h2>Denah Rumah Virtual</h2>
+            
+            <div class="house-grid">
+                <div id="room-living" class="room-box">
+                    <span class="room-title">Ruang Tamu</span>
+                    <div class="room-indicators">
+                        <span id="ind-light-living" class="ind-off">💡 Lampu Mati</span>
+                        <span id="ind-ac-living">❄️ AC: 24°C</span>
+                    </div>
+                </div>
+
+                <div id="room-bedroom" class="room-box">
+                    <span class="room-title">Kamar Tidur</span>
+                    <div class="room-indicators">
+                        <span id="ind-light-bedroom" class="ind-off">💡 Lampu Mati</span>
+                        <span id="ind-lock-bedroom" class="ind-safe">🔒 Terkunci</span>
+                    </div>
+                </div>
+
+                <div id="room-terrace" class="room-box">
+                    <span class="room-title">Teras</span>
+                    <div class="room-indicators">
+                        <span id="ind-light-terrace" class="ind-off">💡 Lampu Mati</span>
+                        <span id="ind-motion-terrace" class="ind-none">🟢 Kondisi Aman</span>
+                    </div>
+                </div>
+
+                <div id="room-kitchen" class="room-box">
+                    <span class="room-title">Dapur</span>
+                    <div class="room-indicators">
+                        <span>💡 Lampu Mati</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <h3>Log Aktivitas Sistem</h3>
+        <div class="log-container" id="log-list">
+            <p class="log-item">[00:00] Sistem Smart Home berhasil dijalankan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
